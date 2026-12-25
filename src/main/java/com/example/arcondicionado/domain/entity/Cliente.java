@@ -1,11 +1,14 @@
 package com.example.arcondicionado.domain.entity;
 
+import com.example.arcondicionado.domain.enums.Role;
 import jakarta.persistence.*;
+import lombok.Setter;
 
 @Entity
 @Table(name = "tb_cliente")
 public class Cliente {
 
+    @Setter
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -13,17 +16,25 @@ public class Cliente {
     @Column(nullable = false)
     private String nome;
 
+    @Setter
     @Column(nullable = false, unique = true)
     private String telefone;
 
+    @Setter
     @Column(nullable = false, unique = true)
     private String cpf;
 
+    @Setter
     @Column(nullable = false, unique = true)
     private String email;
 
+    @Setter
     @Column(nullable = false)
     private String password;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private final Role role = Role.CLIENTE;
 
     public Cliente() {
     }
@@ -37,51 +48,32 @@ public class Cliente {
         this.password = password;
     }
 
+
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getNome() {
         return nome;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
     public String getTelefone() {
         return telefone;
-    }
-
-    public void setTelefone(String telefone) {
-        this.telefone = telefone;
     }
 
     public String getCpf() {
         return cpf;
     }
 
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
-    }
-
     public String getEmail() {
         return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public String getPassword() {
         return password;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public Role getRole() {
+        return role;
     }
 }
