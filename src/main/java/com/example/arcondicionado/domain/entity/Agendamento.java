@@ -6,6 +6,8 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "tb_agendamentos")
@@ -46,10 +48,30 @@ public class Agendamento {
     @Column(nullable = false)
     private StatusAgendamento status = StatusAgendamento.PENDENTE;
 
+    @Setter
+    @ManyToOne
+    @JoinColumn(name = "equipamento_id")
+    private Equipamento equipamento;
+
+    @Setter
+    @ManyToOne
+    @JoinColumn(name = "servico_id", nullable = false)
+    private Servico servico;
+
+    @Setter
+    @OneToOne
+    @JoinColumn(name = "pagamento_id")
+    private Pagamento pagamento;
+
+    @Setter
+    @OneToMany
+    @JoinColumn(name = "notificacao_id", nullable = false)
+    private List<Notificacao> notificacao = new ArrayList<>();
+
     public Agendamento() {
     }
 
-    public Agendamento(Long id, Cliente cliente, Tecnico tecnico, LocalDate data, LocalTime horario, String endereco, String observacao, StatusAgendamento status) {
+    public Agendamento(Long id, Cliente cliente, Tecnico tecnico, LocalDate data, LocalTime horario, String endereco, String observacao, StatusAgendamento status, Equipamento equipamento, Servico servico, Pagamento pagamento, List<Notificacao> notificacao) {
         this.id = id;
         this.cliente = cliente;
         this.tecnico = tecnico;
@@ -58,7 +80,12 @@ public class Agendamento {
         this.endereco = endereco;
         this.observacao = observacao;
         this.status = status;
+        this.equipamento = equipamento;
+        this.servico = servico;
+        this.pagamento = pagamento;
+        this.notificacao = notificacao;
     }
+
 
     public Long getId() {
         return id;
@@ -90,5 +117,21 @@ public class Agendamento {
 
     public StatusAgendamento getStatus() {
         return status;
+    }
+
+    public Equipamento getEquipamento() {
+        return equipamento;
+    }
+
+    public Servico getServico() {
+        return servico;
+    }
+
+    public Pagamento getPagamento() {
+        return pagamento;
+    }
+
+    public List<Notificacao> getNotificacao() {
+        return notificacao;
     }
 }
