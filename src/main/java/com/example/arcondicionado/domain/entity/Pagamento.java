@@ -27,7 +27,7 @@ public class Pagamento {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private StatusPagamento status;
+    private StatusPagamento status = StatusPagamento.PENDENTE;
 
     public Pagamento() {
     }
