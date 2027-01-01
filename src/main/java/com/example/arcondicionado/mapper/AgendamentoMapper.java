@@ -11,16 +11,16 @@ import java.util.List;
 @UtilityClass
 public class AgendamentoMapper {
 
-    public Agendamento toEntity(AgendamentoRequest req, Cliente cliente, Equipamento equipamento,
+    public Agendamento toEntity(AgendamentoRequest request, Cliente cliente, Equipamento equipamento,
                                 Pagamento pagamento, Servico servico, Tecnico tecnico, Notificacao notificacao) {
         Agendamento agendamento = new Agendamento();
         agendamento.setCliente(cliente);
-        agendamento.setData(req.data());
-        agendamento.setEndereco(req.endereco());
+        agendamento.setData(request.data());
+        agendamento.setEndereco(request.endereco());
         agendamento.setEquipamento(equipamento);
-        agendamento.setHorario(req.horario());
+        agendamento.setHorario(request.horario());
         agendamento.setNotificacao(new ArrayList<>(List.of(notificacao)));
-        agendamento.setObservacao(req.observacao());
+        agendamento.setObservacao(request.observacao());
         agendamento.setPagamento(pagamento);
         agendamento.setServico(servico);
         agendamento.setTecnico(tecnico);

@@ -8,12 +8,12 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class ServicoMapper {
 
-    public Servico toEntity(ServicoRequest req) {
+    public Servico toEntity(ServicoRequest request) {
         Servico servico = new Servico();
-        servico.setDescricao(req.descricao());
-        servico.setNome(req.nome());
-        servico.setTipoServico(req.tipoServico());
-        servico.setValor(req.valor());
+        servico.setDescricao(request.descricao());
+        servico.setNome(request.nome());
+        servico.setTipoServico(request.tipoServico());
+        servico.setValor(request.valor());
         return servico;
     }
 
