@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 public record AgendamentoRequest(
         @NotNull Long clienteId,
@@ -15,6 +16,7 @@ public record AgendamentoRequest(
         @NotBlank String observacao,
         @NotNull Long equipamentoId,
         @NotNull Long servicoId,
-        @NotNull Long pagamentoId
+        @NotNull Long pagamentoId,
+        @NotNull Long notificacaoId
         ) {
 }
