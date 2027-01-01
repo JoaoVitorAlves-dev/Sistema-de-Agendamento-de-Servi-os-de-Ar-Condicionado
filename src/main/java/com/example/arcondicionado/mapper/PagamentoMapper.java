@@ -8,11 +8,11 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class PagamentoMapper {
 
-    public Pagamento toEntity(PagamentoRequest req) {
+    public Pagamento toEntity(PagamentoRequest request) {
         Pagamento pagamento = new Pagamento();
-        pagamento.setDataPagamento(req.dataPagamento());
-        pagamento.setForma(req.forma());
-        pagamento.setValor(req.valor());
+        pagamento.setDataPagamento(request.dataPagamento());
+        pagamento.setForma(request.forma());
+        pagamento.setValor(request.valor());
         return pagamento;
     }
 
